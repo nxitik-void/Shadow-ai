@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #252b3a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  background: #171d2c;
+  color: #8b5cf6;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 24px;
+}
+h2 { margin: 0; }
+small { color: #929bb0; }
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+.welcome {
+  margin: 30px 0;
+}
+.welcome h1 {
+  font-size: 30px;
+}
+.welcome p { color: #929bb0; }
+.chat {
+  height: 55vh;
+  overflow-y: auto;
+  padding: 15px;
+  background: #101522;
+  border: 1px solid #252b3a;
+  border-radius: 18px;
+}
+.msg {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.user {
+  background: #34265b;
+  margin-left: 20px;
+}
+.bot {
+  background: #1b2231;
+  margin-right: 20px;
+}
+.input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  background: #101522;
+  color: white;
+  border: 1px solid #30384b;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+}
+button {
+  background: #7c3aed;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+}
+footer {
+  text-align: center;
+  color: #687187;
+  margin: 20px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">◈</div>
+  <div>
+    <h2>SHADOW AI</h2>
+    <small>Your personal assistant</small>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>Welcome back.</h1>
+    <p>I'm Shadow. How can I help you today?</p>
+  </section>
+
+  <div class="chat" id="chat">
+    <div class="msg bot">
+      Hello! I'm Shadow, your personal AI assistant.
+      Ask me anything.
+    </div>
+  </div>
+
+  <div class="input">
+    <input id="message" placeholder="Ask Shadow..." />
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</main>
+
+<footer>SHADOW AI • Personal assistant</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const user = document.createElement("div");
+  user.className = "msg user";
+  user.textContent = text;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "msg bot";
+
+  if (/hello|hi|hey/i.test(text)) {
+    reply.textContent = "Hello! I'm here. What do you need?";
+  } else if (/your name/i.test(text)) {
+    reply.textContent = "My name is Shadow AI.";
+  } else if (/time/i.test(text)) {
+    reply.textContent = "Your device time is " +
+      new Date().toLocaleTimeString();
+  } else {
+    reply.textContent =
+      "I received your message: " + text +
+      "\n\nI'm still being developed. AI intelligence will be connected next.";
+  }
+
+  chat.appendChild(reply);
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message")
+  .addEventListener("keydown", function(e) {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+</body>
+</html>
